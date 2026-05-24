@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kos Garage Door LLC | St. Paul, MN</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2e45;
+    --blue: #2563a8;
+    --blue-light: #4a8fd4;
+    --orange: #e07020;
+    --orange-light: #f5903a;
+    --gray: #f3f5f7;
+    --white: #ffffff;
+    --text: #1e1e1e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Barlow', sans-serif; color: var(--text); background: var(--gray); }
+  h1,h2,h3 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .5px; }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,.4);
+  }
+  .logo { color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+  .logo span { color: var(--orange); }
+  .header-cta {
+    background: var(--orange);
+    color: var(--white);
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: .9rem;
+    text-decoration: none;
+    transition: background .2s;
+    white-space: nowrap;
+  }
+  .header-cta:hover { background: var(--orange-light); }
+  nav { display: flex; gap: 24px; align-items: center; }
+  nav a {
+    color: rgba(255,255,255,.8);
+    text-decoration: none;
+    font-size: .88rem;
+    font-weight: 500;
+    transition: color .2s;
+  }
+  nav a:hover { color: var(--orange-light); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 55%, var(--blue) 100%);
+    color: var(--white);
+    padding: 85px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: -5%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 30%, rgba(37,99,168,.3) 100%);
+    clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+  .hero-inner { max-width: 620px; position: relative; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--orange);
+    color: var(--white);
+    padding: 5px 16px;
+    border-radius: 4px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1; margin-bottom: 16px; font-weight: 900; }
+  .hero h1 span { color: var(--orange); }
+  .hero p { font-size: 1.1rem; opacity: .88; line-height: 1.7; margin-bottom: 32px; max-width: 500px; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: .92rem;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+    letter-spacing: .3px;
+    font-family: 'Barlow', sans-serif;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+  .btn-orange { background: var(--orange); color: var(--white); }
+  .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.6); }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--orange);
+    color: var(--white);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+  .trust-item {
+    padding: 14px 32px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,.2);
+    flex: 1;
+    min-width: 160px;
+  }
+  .trust-item:last-child { border-right: none; }
+  .trust-item .t-num { font-family: 'Barlow Condensed', sans-serif; font-size: 1.6rem; font-weight: 900; line-height: 1; }
+  .trust-item .t-lbl { font-size: .78rem; font-weight: 500; opacity: .88; margin-top: 2px; }
+
+  /* SERVICES */
+  .services { background: var(--white); padding: 70px 5%; }
+  .section-tag { color: var(--orange); font-size: .75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; display: block; margin-bottom: 8px; }
+  .services h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--navy); margin-bottom: 12px; }
+  .services > p { font-size: 1rem; line-height: 1.75; color: #555; max-width: 620px; margin-bottom: 44px; }
+  .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .service-card {
+    background: var(--gray);
+    border-radius: 8px;
+    padding: 28px 24px;
+    border-top: 4px solid var(--orange);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+  .service-icon { font-size: 2.2rem; margin-bottom: 12px; }
+  .service-card h3 { font-size: 1.15rem; color: var(--navy); margin-bottom: 8px; }
+  .service-card p { font-size: .88rem; line-height: 1.65; color: #5a5a5a; }
+
+  /* ABOUT */
+  .about { background: var(--gray); padding: 70px 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); color: var(--navy); margin-bottom: 14px; }
+  .about p { font-size: .98rem; line-height: 1.75; color: #444; margin-bottom: 14px; }
+  .free-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: .88rem;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  .about-visual {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    border-radius: 12px;
+    padding: 44px 36px;
+    color: var(--white);
+    text-align: center;
+  }
+  .rating-big { font-family: 'Barlow Condensed', sans-serif; font-size: 4.5rem; font-weight: 900; color: var(--orange-light); line-height: 1; }
+  .rating-lbl { font-size: .88rem; opacity: .8; margin-bottom: 24px; display: block; }
+  .stat-row { display: flex; justify-content: center; gap: 32px; margin-top: 4px; }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; font-weight: 700; color: var(--orange-light); display: block; }
+  .stat-lbl { font-size: .78rem; opacity: .75; }
+
+  /* CTA BANNER */
+  .cta-banner {
+    background: var(--orange);
+    color: var(--white);
+    text-align: center;
+    padding: 60px 5%;
+  }
+  .cta-banner h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 14px; }
+  .cta-banner p { font-size: 1.05rem; opacity: .9; max-width: 500px; margin: 0 auto 32px; line-height: 1.7; }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-white { background: var(--white); color: var(--orange); }
+  .btn-navy-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.7); }
+
+  /* CONTACT */
+  .contact {
+    background: var(--navy);
+    color: var(--white);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 40px 5%;
+    text-align: center;
+  }
+  .c-item .c-lbl { font-size: .72rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--orange-light); font-weight: 700; margin-bottom: 5px; }
+  .c-item .c-val { font-size: .95rem; }
+  .c-item a { color: var(--white); text-decoration: none; }
+  .c-item a:hover { color: var(--orange-light); }
+
+  footer { background: #0d1a2a; color: rgba(255,255,255,.45); text-align: center; padding: 22px 5%; font-size: .8rem; }
+  footer a { color: var(--orange-light); text-decoration: none; }
+
+  .preview-banner { background: #1a1a1a; color: #f0c040; text-align: center; padding: 10px; font-size: .8rem; font-weight: 600; letter-spacing: .5px; }
+
+  @media(max-width: 700px) {
+    .about { grid-template-columns: 1fr; }
+    nav a { display: none; }
+    .trust-item { min-width: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-banner">SITE PREVIEW — Proposed redesign for Kos Garage Door LLC</div>
+
+<header>
+  <div class="logo">Kos <span>Garage Door</span></div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+16513077489" class="header-cta">Call (651) 307-7489</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Small Business · St. Paul, MN</div>
+    <h1>Garage Door<br><span>Repair &amp; Install</span></h1>
+    <p>Kos Garage Door is a locally owned small business serving the Twin Cities. We repair, replace, and install garage doors — fast, honest, and affordable.</p>
+    <div class="hero-btns">
+      <a href="tel:+16513077489" class="btn btn-orange">Call (651) 307-7489</a>
+      <a href="#services" class="btn btn-outline">Our Services</a>
+    </div>
+  </div>
+</div>
+
+<div class="trust-bar">
+  <div class="trust-item">
+    <div class="t-num">5.0★</div>
+    <div class="t-lbl">Average Rating</div>
+  </div>
+  <div class="trust-item">
+    <div class="t-num">64</div>
+    <div class="t-lbl">Google Reviews</div>
+  </div>
+  <div class="trust-item">
+    <div class="t-num">FREE</div>
+    <div class="t-lbl">In-Home Estimates</div>
+  </div>
+  <div class="trust-item">
+    <div class="t-num">Local</div>
+    <div class="t-lbl">Small Business Owner</div>
+  </div>
+</div>
+
+<section id="services" class="services">
+  <span class="section-tag">What We Do</span>
+  <h2>Garage Door Services</h2>
+  <p>From a broken spring to a full door replacement, we handle it all. Call for a free in-home estimate — no pressure, no hidden fees.</p>
+  <div class="service-grid">
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <h3>Broken Spring Replacement</h3>
+      <p>Springs wear out over time. We replace them fast so your door is back in operation the same day.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔩</div>
+      <h3>Roller Replacement</h3>
+      <p>Worn or cracked rollers cause noisy, jerky operation. We swap them out quickly and quietly.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⛓️</div>
+      <h3>Snapped Cable Repair</h3>
+      <p>Cable snap? We repair and replace broken cables to restore your door's safe, balanced operation.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚪</div>
+      <h3>Opener Installation &amp; Repair</h3>
+      <p>We install new openers and repair existing ones — including remote programming and adjustment.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛠️</div>
+      <h3>Door Replacement &amp; Install</h3>
+      <p>Ready for a new door? We supply and install residential garage doors of all styles and sizes.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🪛</div>
+      <h3>Broken Part Maintenance</h3>
+      <p>Hinges, brackets, sensors, weather seal — we handle all the small parts that keep your door running right.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="about-text">
+    <span class="section-tag">About Us</span>
+    <h2>A Small Business You Can Trust</h2>
+    <p>Kos Garage Door LLC is a locally owned small business based in St. Paul, MN. We're not a franchise — just a dedicated technician who cares about doing the job right.</p>
+    <p>Call us for a free in-home estimate. We'll come out, take a look, and tell you exactly what it'll cost — no surprises.</p>
+    <div class="free-badge">Free In-Home Estimates — Call (651) 307-7489</div>
+  </div>
+  <div class="about-visual">
+    <div class="rating-big">5.0★</div>
+    <span class="rating-lbl">Perfect Google Rating</span>
+    <div class="stat-row">
+      <div class="stat-item">
+        <span class="stat-num">64</span>
+        <span class="stat-lbl">Reviews</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">6</span>
+        <span class="stat-lbl">Core Services</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <h2>Get a Free Estimate Today</h2>
+  <p>Don't wait on a broken garage door. Call Kos Garage Door LLC and we'll come out for a free in-home estimate and get it fixed fast.</p>
+  <div class="cta-row">
+    <a href="tel:+16513077489" class="btn btn-white">Call (651) 307-7489</a>
+    <a href="mailto:kosgaragedoor@gmail.com" class="btn btn-navy-outline">Email Us</a>
+  </div>
+</div>
+
+<div id="contact" class="contact">
+  <div class="c-item">
+    <div class="c-lbl">Phone</div>
+    <div class="c-val"><a href="tel:+16513077489">(651) 307-7489</a></div>
+  </div>
+  <div class="c-item">
+    <div class="c-lbl">Email</div>
+    <div class="c-val"><a href="mailto:kosgaragedoor@gmail.com">kosgaragedoor@gmail.com</a></div>
+  </div>
+  <div class="c-item">
+    <div class="c-lbl">Address</div>
+    <div class="c-val">2079 Suburban Ave<br>St. Paul, MN 55119</div>
+  </div>
+  <div class="c-item">
+    <div class="c-lbl">Estimates</div>
+    <div class="c-val">Free in-home estimates<br>Call to schedule</div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Kos Garage Door LLC &mdash; St. Paul, MN &mdash; <a href="tel:+16513077489">(651) 307-7489</a></p>
+</footer>
+
+</body>
+</html>
